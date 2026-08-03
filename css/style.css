@@ -597,6 +597,16 @@ body{
 
 }
 
+.drop-item{
+
+    text-decoration:none;
+
+    color:white;
+
+    display:block;
+
+}
+
 
 
 
@@ -1122,5 +1132,33 @@ body{
 }
 
 
+
+}
+
+/* ================= NAV LINK ================= */
+
+
+.nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+}
+
+/* ================= PRODUCT NAV LINK ================= */
+
+
+.nav-item a{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    color:white;
+
+    text-decoration:none;
 
 }

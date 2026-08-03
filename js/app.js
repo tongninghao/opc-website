@@ -1,9 +1,7 @@
-/* ================= CORE ELEMENT ================= */
+/* ================= CORE ================= */
 
 
 const scenes = document.querySelectorAll(".scene");
-
-const backgrounds = document.querySelectorAll(".bg");
 
 const navItems = document.querySelectorAll(".nav-item[data-state]");
 
@@ -18,7 +16,9 @@ let open = false;
 
 
 
-/* ================= FLAGSHIP MOTION OBSERVER ================= */
+
+
+/* ================= FLAGSHIP ================= */
 
 
 const flagshipObserver = new IntersectionObserver(
@@ -26,25 +26,25 @@ const flagshipObserver = new IntersectionObserver(
 (entries)=>{
 
 
-    entries.forEach(entry=>{
+entries.forEach(entry=>{
 
 
-        if(entry.isIntersecting){
+if(entry.isIntersecting){
 
 
-            entry.target.classList.add("active");
+entry.target.classList.add("active");
 
 
-        }else{
+}else{
 
 
-            entry.target.classList.remove("active");
+entry.target.classList.remove("active");
 
 
-        }
+}
 
 
-    });
+});
 
 
 },
@@ -52,9 +52,7 @@ const flagshipObserver = new IntersectionObserver(
 
 {
 
-
-    threshold:0.45
-
+threshold:.45
 
 }
 
@@ -66,7 +64,7 @@ const flagshipObserver = new IntersectionObserver(
 flagshipSections.forEach(section=>{
 
 
-    flagshipObserver.observe(section);
+flagshipObserver.observe(section);
 
 
 });
@@ -77,62 +75,41 @@ flagshipSections.forEach(section=>{
 
 
 
-/* ================= RENDER SYSTEM ================= */
+/* ================= RENDER ================= */
 
 
 function render(state){
 
 
-
-    scenes.forEach(scene=>{
-
-
-        scene.classList.toggle(
-
-            "active",
-
-            scene.dataset.state === state
-
-        );
+scenes.forEach(scene=>{
 
 
-    });
+scene.classList.toggle(
 
+"active",
+
+scene.dataset.state===state
+
+);
+
+
+});
 
 
 
-
-    backgrounds.forEach(bg=>{
-
-
-        bg.classList.toggle(
-
-            "active",
-
-            bg.dataset.state === state
-
-        );
+navItems.forEach(nav=>{
 
 
-    });
+nav.classList.toggle(
+
+"active",
+
+nav.dataset.state===state
+
+);
 
 
-
-
-
-    navItems.forEach(nav=>{
-
-
-        nav.classList.toggle(
-
-            "active",
-
-            nav.dataset.state === state
-
-        );
-
-
-    });
+});
 
 
 }
@@ -143,74 +120,25 @@ function render(state){
 
 
 
-/* ================= NAVIGATION ================= */
+/* ================= NAV ================= */
 
 
 navItems.forEach(item=>{
 
 
-    item.addEventListener(
+item.addEventListener(
 
-        "click",
+"click",
 
-        ()=>{
-
-
-            render(item.dataset.state);
+()=>{
 
 
-
-            open=false;
-
+render(item.dataset.state);
 
 
-            group.classList.remove("open");
+}
 
-
-        }
-
-    );
-
-
-});
-
-
-
-
-
-
-
-/* ================= PRODUCTS ================= */
-
-
-dropdownItems.forEach(item=>{
-
-
-    item.addEventListener(
-
-        "click",
-
-        (event)=>{
-
-
-            event.stopPropagation();
-
-
-
-            render(item.dataset.state);
-
-
-
-            open=false;
-
-
-
-            group.classList.remove("open");
-
-
-        }
-
-    );
+);
 
 
 });
@@ -226,29 +154,27 @@ dropdownItems.forEach(item=>{
 
 group.addEventListener(
 
-    "click",
+"click",
 
-    (event)=>{
-
-
-        event.stopPropagation();
+(event)=>{
 
 
-
-        open=!open;
-
+event.stopPropagation();
 
 
-        group.classList.toggle(
-
-            "open",
-
-            open
-
-        );
+open=!open;
 
 
-    }
+group.classList.toggle(
+
+"open",
+
+open
+
+);
+
+
+}
 
 );
 
@@ -258,24 +184,20 @@ group.addEventListener(
 
 
 
-/* ================= CLOSE ================= */
-
-
 document.body.addEventListener(
 
-    "click",
+"click",
 
-    ()=>{
-
-
-        open=false;
+()=>{
 
 
+open=false;
 
-        group.classList.remove("open");
+
+group.classList.remove("open");
 
 
-    }
+}
 
 );
 
@@ -288,4 +210,6 @@ document.body.addEventListener(
 /* ================= INIT ================= */
 
 
-render("home");
+const initialState = window.location.hash.replace("#", "") || "home";
+
+render(initialState);
