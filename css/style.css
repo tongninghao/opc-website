@@ -1162,3 +1162,49 @@ body{
     text-decoration:none;
 
 }
+
+/* ================================================= */
+/* ================= ABOUT EXPERIENCE ============= */
+/* ================================================= */
+
+.about-scene{
+    pointer-events:none;
+    background:#000;
+}
+
+.about-scene.active{
+    pointer-events:auto;
+}
+
+.about-scroll{
+    width:100%;
+    height:100%;
+    overflow-y:auto;
+    scroll-snap-type:y mandatory;
+}
+
+.about-section{
+    position:relative;
+    width:100%;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    scroll-snap-align:start;
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity 1.1s cubic-bezier(.2,.8,.2,1), transform 1.1s cubic-bezier(.2,.8,.2,1);
+}
+
+.about-section img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:#000;
+    filter:none;
+}
+
+.about-section.active{
+    opacity:1;
+    transform:translateY(0);
+}

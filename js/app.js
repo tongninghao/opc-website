@@ -75,6 +75,34 @@ flagshipObserver.observe(section);
 
 
 
+
+
+/* ================= ABOUT ================= */
+
+const aboutScroll = document.querySelector(".about-scroll");
+const aboutSections = document.querySelectorAll(".about-section");
+
+const aboutObserver = new IntersectionObserver(
+(entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("active");
+        }else{
+            entry.target.classList.remove("active");
+        }
+    });
+},
+{
+    root: aboutScroll,
+    threshold:.45
+}
+);
+
+aboutSections.forEach(section=>{
+    aboutObserver.observe(section);
+});
+
+
 /* ================= RENDER ================= */
 
 
