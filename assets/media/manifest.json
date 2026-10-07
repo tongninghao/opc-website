@@ -1,0 +1,542 @@
+{
+  "gift-hero": {
+    "source": "website/assets/source/gift-hero-v1.png",
+    "sha256": "50d0ddf2fc77d4b33d730e38b9f1cc262c04246f8c6bd2ad43bf7f898788d6e1",
+    "originalBytes": 2204963,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "file": "assets/media/gift-hero-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 19100
+      },
+      {
+        "file": "assets/media/gift-hero-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 62122
+      },
+      {
+        "file": "assets/media/gift-hero-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 134746
+      }
+    ]
+  },
+  "gift-homecoming": {
+    "source": "website/assets/images/products/gift/礼盒首图.webp",
+    "sha256": "d500f81fa41673b95ce6e2336cacfa57f61d5fcc9c601a3839f1869d7b4ca734",
+    "originalBytes": 191488,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "file": "assets/media/gift-homecoming-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 24796
+      },
+      {
+        "file": "assets/media/gift-homecoming-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 65484
+      },
+      {
+        "file": "assets/media/gift-homecoming-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 120316
+      }
+    ]
+  },
+  "gift-loquat": {
+    "source": "website/assets/images/products/gift/枇杷礼盒.webp",
+    "sha256": "195e12a05a0aa60933094bbf3bfe62d3de60952ce60d7e99b4dbb26650a86ac1",
+    "originalBytes": 130584,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "file": "assets/media/gift-loquat-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 18202
+      },
+      {
+        "file": "assets/media/gift-loquat-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 44890
+      },
+      {
+        "file": "assets/media/gift-loquat-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 82896
+      }
+    ]
+  },
+  "gift-bayberry": {
+    "source": "website/assets/images/products/gift/杨梅礼盒.webp",
+    "sha256": "41add09779006093601ae5ba92223b569e967e55e381c5af629c760de492c1a1",
+    "originalBytes": 222696,
+    "width": 1672,
+    "height": 940,
+    "variants": [
+      {
+        "file": "assets/media/gift-bayberry-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 22746
+      },
+      {
+        "file": "assets/media/gift-bayberry-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 67780
+      },
+      {
+        "file": "assets/media/gift-bayberry-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 134464
+      }
+    ]
+  },
+  "gift-zongzi": {
+    "source": "website/assets/images/products/gift/粽子礼盒.webp",
+    "sha256": "ef1d36c5c78f40030219e1cb8e77bd3cf1c13bc9c1e0f2b6adb4cf970977f88d",
+    "originalBytes": 214402,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "file": "assets/media/gift-zongzi-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 22046
+      },
+      {
+        "file": "assets/media/gift-zongzi-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 65870
+      },
+      {
+        "file": "assets/media/gift-zongzi-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 132464
+      }
+    ]
+  },
+  "gift-mooncake": {
+    "source": "website/assets/images/products/gift/月饼礼盒.webp",
+    "sha256": "80b0a289db5ae0e91336d2429788cf82fb33706c29d55c83670d9f3504ea3a1e",
+    "originalBytes": 144056,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "file": "assets/media/gift-mooncake-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 16718
+      },
+      {
+        "file": "assets/media/gift-mooncake-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 46632
+      },
+      {
+        "file": "assets/media/gift-mooncake-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 88034
+      }
+    ]
+  },
+  "gift-dendrobium": {
+    "source": "website/assets/images/products/gift/石斛礼盒.webp",
+    "sha256": "9aed6fe8da4ecefd11e7cf9fcf803293f49f372e238000417964da121efaa0b3",
+    "originalBytes": 144962,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "file": "assets/media/gift-dendrobium-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 16434
+      },
+      {
+        "file": "assets/media/gift-dendrobium-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 46630
+      },
+      {
+        "file": "assets/media/gift-dendrobium-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 90622
+      }
+    ]
+  },
+  "gift-pork": {
+    "source": "website/assets/images/products/gift/猪油渣礼盒.webp",
+    "sha256": "0d71a48a2553dcc9e3267997859a7f50a6021c6993e9d0eea19d88665fa424fc",
+    "originalBytes": 124240,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "file": "assets/media/gift-pork-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 15556
+      },
+      {
+        "file": "assets/media/gift-pork-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 42480
+      },
+      {
+        "file": "assets/media/gift-pork-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 78960
+      }
+    ]
+  },
+  "noodles": {
+    "source": "website/assets/images/products/instant/堂食三鲜面.webp",
+    "sha256": "a520d00de6e98c4933b9eccde08790d3ac35a83d7d36a8487317a649267c5c17",
+    "originalBytes": 254838,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "file": "assets/media/noodles-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 17062
+      },
+      {
+        "file": "assets/media/noodles-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 64018
+      },
+      {
+        "file": "assets/media/noodles-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 142522
+      }
+    ]
+  },
+  "rice-cake": {
+    "source": "website/assets/images/products/instant/堂食年糕.webp",
+    "sha256": "b279e0787202c41142f23b06b3b0b97db5dd5ec7fd117326a84daeaa729c56d2",
+    "originalBytes": 263424,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "file": "assets/media/rice-cake-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 15908
+      },
+      {
+        "file": "assets/media/rice-cake-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 59040
+      },
+      {
+        "file": "assets/media/rice-cake-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 134492
+      }
+    ]
+  },
+  "fried-noodles": {
+    "source": "website/assets/images/products/instant/堂食炒面.webp",
+    "sha256": "c23782ccc697ca2d30f2d099cc0508ed04a25fe9cc707a68db17487335b39c6d",
+    "originalBytes": 259422,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "file": "assets/media/fried-noodles-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 16702
+      },
+      {
+        "file": "assets/media/fried-noodles-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 61406
+      },
+      {
+        "file": "assets/media/fried-noodles-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 136890
+      }
+    ]
+  },
+  "takeaway": {
+    "source": "website/assets/images/products/instant/包装合集.webp",
+    "sha256": "6f74aec30e2a210f156106f99e10078f3173194787b1f5de4bfd10febe54a9a5",
+    "originalBytes": 130460,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "file": "assets/media/takeaway-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 12642
+      },
+      {
+        "file": "assets/media/takeaway-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 38406
+      },
+      {
+        "file": "assets/media/takeaway-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 77216
+      }
+    ]
+  },
+  "wonton": {
+    "source": "website/assets/images/products/cold-chain/手工燕皮馄饨.webp",
+    "sha256": "7e3f6137137a4accf02b97db5cd28674ddb8c2c7c71d05c8220118fc551df6c8",
+    "originalBytes": 152204,
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "file": "assets/media/wonton-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 18962
+      },
+      {
+        "file": "assets/media/wonton-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 50468
+      },
+      {
+        "file": "assets/media/wonton-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 95070
+      }
+    ]
+  },
+  "fish-balls": {
+    "source": "website/assets/images/products/cold-chain/鱼丸产品图.webp",
+    "sha256": "eb5e1b6d489ba7ce35bcee7a557cc74b4ab284d30c3be49e052ef0e2fa81c787",
+    "originalBytes": 110114,
+    "width": 1672,
+    "height": 940,
+    "variants": [
+      {
+        "file": "assets/media/fish-balls-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 15054
+      },
+      {
+        "file": "assets/media/fish-balls-960.webp",
+        "width": 960,
+        "height": 540,
+        "bytes": 38908
+      },
+      {
+        "file": "assets/media/fish-balls-1600.webp",
+        "width": 1600,
+        "height": 900,
+        "bytes": 72244
+      }
+    ]
+  },
+  "space": {
+    "source": "website/assets/images/flagship/space.webp",
+    "sha256": "ec682a9475f4046d7b2e5e0248c1f065612c896bfb5fbde944713e8d63039c18",
+    "originalBytes": 265604,
+    "width": 2848,
+    "height": 1600,
+    "variants": [
+      {
+        "file": "assets/media/space-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 17070
+      },
+      {
+        "file": "assets/media/space-960.webp",
+        "width": 960,
+        "height": 539,
+        "bytes": 46086
+      },
+      {
+        "file": "assets/media/space-1600.webp",
+        "width": 1600,
+        "height": 899,
+        "bytes": 91382
+      }
+    ]
+  },
+  "store": {
+    "source": "website/assets/images/flagship/flagship-store.webp",
+    "sha256": "9e7553db3aaf13f790fd53f608d15dfdab4ce0013c7d290894994aa8218ec59a",
+    "originalBytes": 280278,
+    "width": 2508,
+    "height": 1672,
+    "variants": [
+      {
+        "file": "assets/media/store-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23126
+      },
+      {
+        "file": "assets/media/store-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 61368
+      },
+      {
+        "file": "assets/media/store-1600.webp",
+        "width": 1600,
+        "height": 1067,
+        "bytes": 116248
+      }
+    ]
+  },
+  "dining": {
+    "source": "website/assets/images/flagship/dining.webp",
+    "sha256": "0a918443da845750764826d5c6c70879039662c6a766cc821025c6a25deff3bb",
+    "originalBytes": 217086,
+    "width": 2848,
+    "height": 1600,
+    "variants": [
+      {
+        "file": "assets/media/dining-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 19874
+      },
+      {
+        "file": "assets/media/dining-960.webp",
+        "width": 960,
+        "height": 539,
+        "bytes": 45612
+      },
+      {
+        "file": "assets/media/dining-1600.webp",
+        "width": 1600,
+        "height": 899,
+        "bytes": 82678
+      }
+    ]
+  },
+  "detail": {
+    "source": "website/assets/images/flagship/detail.webp",
+    "sha256": "747d719973218da1a5ab7584892fe94c04f051cd5bf29918ef377b04e62946c4",
+    "originalBytes": 175578,
+    "width": 2848,
+    "height": 1600,
+    "variants": [
+      {
+        "file": "assets/media/detail-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 13224
+      },
+      {
+        "file": "assets/media/detail-960.webp",
+        "width": 960,
+        "height": 539,
+        "bytes": 31444
+      },
+      {
+        "file": "assets/media/detail-1600.webp",
+        "width": 1600,
+        "height": 899,
+        "bytes": 59672
+      }
+    ]
+  },
+  "brand": {
+    "source": "website/assets/images/logo.webp",
+    "sha256": "9c525e710f22ce15fe05f2b14dedda986241396b31d028849a9b005b61e43a10",
+    "originalBytes": 432764,
+    "width": 2048,
+    "height": 2048,
+    "variants": [
+      {
+        "file": "assets/media/brand-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 32792
+      },
+      {
+        "file": "assets/media/brand-960.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 100428
+      },
+      {
+        "file": "assets/media/brand-1600.webp",
+        "width": 1600,
+        "height": 1600,
+        "bytes": 198762
+      }
+    ]
+  },
+  "founder": {
+    "source": "视觉资产/品宣类/肖像.png",
+    "sha256": "4f19cdb8d5ae840c4c38332cb0acb73ec7aac8efed9721b6551fce8b64c2825e",
+    "originalBytes": 1261233,
+    "width": 2172,
+    "height": 2896,
+    "variants": [
+      {
+        "file": "assets/media/founder-480.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 5160
+      },
+      {
+        "file": "assets/media/founder-960.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 13856
+      },
+      {
+        "file": "assets/media/founder-1600.webp",
+        "width": 1600,
+        "height": 2133,
+        "bytes": 28950
+      }
+    ]
+  }
+}
