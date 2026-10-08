@@ -61,7 +61,11 @@
     if (document.body.dataset.page !== 'home') return;
     const routes = { '#about': 'about.html', '#flagship': 'flagship.html' };
     const destination = routes[window.location.hash];
-    if (destination) window.location.replace(new URL(destination, window.location.href));
+    if (destination) {
+      const url = new URL(destination, window.location.href);
+      if (document.body.dataset.build) url.searchParams.set('v', document.body.dataset.build);
+      window.location.replace(url);
+    }
   }
   resolveLegacyLink();
   window.addEventListener('hashchange', resolveLegacyLink);
@@ -83,7 +87,7 @@
 
   // A fixed allowlist keeps URL input out of page markup and mail headers.
   const interests = {
-    'gift': '东方礼赠', 'gift-loquat': '枇杷礼盒', 'gift-bayberry': '杨梅礼盒',
+    'gift': '礼赠系列', 'gift-loquat': '枇杷礼盒', 'gift-bayberry': '杨梅礼盒',
     'gift-zongzi': '粽子礼盒', 'gift-mooncake': '月饼礼盒',
     'gift-dendrobium': '石斛礼盒', 'gift-pork': '猪油渣礼盒'
   };
