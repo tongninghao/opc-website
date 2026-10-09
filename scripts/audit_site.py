@@ -7,7 +7,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ['index.html','about.html','flagship.html','contact.html','pages/gift.html','pages/instant.html','pages/cold-chain.html']
+PAGES = ['index.html','about.html','supply-chain.html','flagship.html','contact.html','pages/gift.html','pages/instant.html','pages/cold-chain.html']
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
 
 class Document(HTMLParser):
@@ -49,7 +49,8 @@ def check():
         for tag, attrs in doc.elements:
             urls = []
             if tag in ('a','link') and attrs.get('href'): urls.append(attrs['href'])
-            if tag in ('img','script') and attrs.get('src'): urls.append(attrs['src'])
+            if tag in ('img','script','video','source') and attrs.get('src'): urls.append(attrs['src'])
+            if tag == 'video' and attrs.get('poster'): urls.append(attrs['poster'])
             if attrs.get('srcset'): urls.extend(x.strip().split()[0] for x in attrs['srcset'].split(','))
             for url in urls:
                 parsed = urlsplit(url)
@@ -66,9 +67,9 @@ def check():
         errors.extend(name+': '+f for f in failures)
     media = json.loads((ROOT/'assets/media/manifest.json').read_text(encoding='utf-8'))
     original = sum(d['originalBytes'] for n,d in media.items() if n!='gift-hero')
-    at960 = sum(next((v['bytes'] for v in d['variants'] if v['width']==960),d['variants'][-1]['bytes']) for n,d in media.items() if n!='gift-hero')
-    at480 = sum(d['variants'][0]['bytes'] for n,d in media.items() if n!='gift-hero')
-    payload = {'pages':results, 'errors':errors, 'imageComparison':{'scope':'19 reused source images, excludes newly generated hero; not whole-page network traffic','originalBytes':original,'at960Bytes':at960,'at480Bytes':at480,'reduction960Percent':round(100*(1-at960/original),1)}, 'generatedHero':media['gift-hero']['variants']}
+    defaults = sum(next((v['bytes'] for v in d['variants'] if v['width']>=960),d['variants'][-1]['bytes']) for n,d in media.items() if n!='gift-hero')
+    smallest = sum(d['variants'][0]['bytes'] for n,d in media.items() if n!='gift-hero')
+    payload = {'pages':results, 'errors':errors, 'imageComparison':{'scope':f'{len(media)-1} reused source images; default variants are 960 or 1280px; not whole-page traffic','originalBytes':original,'defaultVariantBytes':defaults,'smallestVariantBytes':smallest,'defaultReductionPercent':round(100*(1-defaults/original),1)}, 'generatedHero':media['gift-hero']['variants']}
     print(json.dumps(payload,ensure_ascii=False,indent=2))
     return payload
 

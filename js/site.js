@@ -4,11 +4,11 @@
   const header = document.querySelector('.site-header');
   const menu = document.querySelector('#site-nav');
   const toggle = document.querySelector('.nav-toggle');
-  const products = document.querySelector('.nav-products');
+  const groups = [...document.querySelectorAll('.nav-group')];
   const narrow = window.matchMedia('(max-width: 900px)');
 
-  function closeProducts() {
-    if (products) products.open = false;
+  function closeGroups(except = null) {
+    groups.forEach(group => { if (group !== except) group.open = false; });
   }
 
   function setMenu(open, restoreFocus = false) {
@@ -18,7 +18,7 @@
     toggle.querySelector('[data-menu-label]').textContent = expanded ? '关闭' : '菜单';
     menu.classList.toggle('is-open', expanded);
     menu.hidden = narrow.matches && !expanded;
-    if (!expanded) closeProducts();
+    if (!expanded) closeGroups();
     if (restoreFocus) toggle.focus();
   }
 
@@ -35,25 +35,31 @@
     });
     document.addEventListener('click', event => {
       if (!header.contains(event.target)) setMenu(false);
-      if (products && !products.contains(event.target)) closeProducts();
+      groups.forEach(group => { if (!group.contains(event.target)) group.open = false; });
     });
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
-      if (products && products.open) {
-        closeProducts();
-        products.querySelector('summary').focus();
+      const openGroup = groups.find(group => group.open);
+      if (openGroup) {
+        closeGroups();
+        openGroup.querySelector('summary').focus();
       } else if (toggle.getAttribute('aria-expanded') === 'true') {
         setMenu(false, true);
       }
     });
     header.addEventListener('focusout', event => {
       if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
-      if (products && event.relatedTarget && !products.contains(event.relatedTarget)) closeProducts();
+      groups.forEach(group => {
+        if (event.relatedTarget && !group.contains(event.relatedTarget)) group.open = false;
+      });
     });
     menu.addEventListener('click', event => {
       if (event.target.closest('a')) setMenu(false);
     });
     window.addEventListener('pageshow', syncViewport);
+    groups.forEach(group => group.addEventListener('toggle', () => {
+      if (group.open) closeGroups(group);
+    }));
   }
 
   // Preserve links saved from V4 without using hidden full-screen scenes.

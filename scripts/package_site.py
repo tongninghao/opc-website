@@ -12,8 +12,11 @@ if __name__ == '__main__':
     audit = check()
     if audit['errors']:
         raise SystemExit('Static audit failed; no package created.')
-    relative = PAGES + ['css/site.css','js/site.js','robots.txt','sitemap.xml']
-    relative += [f.relative_to(ROOT).as_posix() for f in (ROOT/'assets/media').iterdir() if f.suffix in ('.webp','.png')]
+    relative = PAGES + ['css/site.css','js/site.js','js/film.js','robots.txt','sitemap.xml']
+    relative += ['assets/video/brand-film-placeholder-v1.mp4','assets/video/brand-film-poster-v1.webp']
+    media = json.loads((ROOT/'assets/media/manifest.json').read_text(encoding='utf-8'))
+    relative += [v['file'] for family in media.values() for v in family['variants']]
+    relative += ['assets/media/brand-mark.webp','assets/media/favicon.png','assets/media/wechat-qr.png']
     build = re.search(r'data-build="([^"]+)"', (ROOT/'index.html').read_text(encoding='utf-8')).group(1)
     destination = ROOT/f'dist/tongninghao-preview-{build}.zip'
     destination.parent.mkdir(exist_ok=True)

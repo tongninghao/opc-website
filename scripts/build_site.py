@@ -8,7 +8,7 @@ from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 ROOT = Path(__file__).resolve().parents[1]
 MEDIA = json.loads((ROOT / 'assets/media/manifest.json').read_text(encoding='utf-8'))
 ARROW = '<span aria-hidden="true">↗</span>'
-BUILD_ID = '20261008-modern-01'
+BUILD_ID = '20261009-film-01'
 
 def versioned_url(url):
     """Keep navigation local and prevent cached V4 HTML from mixing into V5."""
@@ -44,8 +44,11 @@ def page(file, title, description, active, body, *, hero='gift-hero'):
     canonical = 'https://tongninghao.com/' + ('' if file == 'index.html' else file)
     product_current = ' nav-current' if active in ('instant', 'cold-chain') else ''
     nav_html = nav('index.html','首页','home') + nav('pages/gift.html','礼赠系列','gift')
-    nav_html += f'<details class="nav-products{product_current}"><summary>风味系列 <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown">{nav("pages/instant.html","日常热食","instant")}{nav("pages/cold-chain.html","冷链风味","cold-chain")}</div></details>'
-    nav_html += nav('about.html','品牌故事','about') + nav('flagship.html','空间构想','flagship') + nav('contact.html','联系交流','contact','nav-contact')
+    nav_html += f'<details class="nav-group nav-products{product_current}" name="site-sections"><summary>风味系列 <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown">{nav("pages/instant.html","日常热食","instant")}{nav("pages/cold-chain.html","冷链风味","cold-chain")}</div></details>'
+    story_current = ' nav-current' if active in ('about', 'supply-chain') else ''
+    nav_html += f'<details class="nav-group nav-story{story_current}" name="site-sections"><summary>品牌故事 <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown">{nav("about.html","品牌理念","about")}{nav("about.html#founder","创始人","founder")}{nav("supply-chain.html","供应链构想","supply-chain")}{nav("index.html#brand-film","品牌纪录片","film")}</div></details>'
+    nav_html += nav('flagship.html','空间构想','flagship') + nav('contact.html','联系交流','contact','nav-contact')
+    film_script = '<script src="js/film.js" defer></script>' if active == 'home' else ''
     html = f'''<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -66,6 +69,7 @@ def page(file, title, description, active, body, *, hero='gift-hero'):
   <link rel="stylesheet" href="{p}css/site.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="{p}js/site.js" defer></script>
+  {film_script}
 </head>
 <body data-page="{active}" data-build="{BUILD_ID}">
   <a class="skip-link" href="#main">跳转到主要内容</a>
@@ -86,6 +90,7 @@ def page(file, title, description, active, body, *, hero='gift-hero'):
 </html>
 '''
     html = re.sub(r'(href|src)="([^"]+)"', lambda m: f'{m[1]}="{escape(versioned_url(m[2]), quote=True)}"', html)
+    html = '\n'.join(line.rstrip() for line in html.splitlines()) + '\n'
     target = ROOT / file
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(html, encoding='utf-8', newline='\n')
@@ -101,11 +106,18 @@ home = f'''
 <section class="home-hero">
   <div class="hero-art">{img('gift-hero','黑金粽子礼盒、朱红月饼礼盒与枇杷的概念陈列',eager=True,sizes='100vw')}</div>
   <div class="container hero-content"><p class="eyebrow">TONGNINGHAO · 浙江风味礼赠</p><h1>浙江味道。<br>有礼，有新意。</h1><p class="hero-description">从浙江风味，到礼赠新体验。<br>让每次分享，都多一点心意。</p><div class="hero-actions">{link('pages/gift.html','探索礼赠系列','button button-gold')}{link('about.html','读懂童寧號','hero-story')}</div></div>
-  <div class="hero-bottom container"><span>浙江好味道 · 礼赠新体验</span><a href="#gifts">向下探索 <span aria-hidden="true">↓</span></a><span>礼赠概念系列 / 01</span></div>
+  <div class="hero-bottom container"><span>浙江好味道 · 礼赠新体验</span><a href="#brand-film">品牌纪录片 <span aria-hidden="true">↓</span></a><span>礼赠概念系列 / 01</span></div>
 </section>
+<section id="brand-film" class="section film-section" aria-labelledby="film-title"><div class="container">
+  <div class="section-top"><div><p class="eyebrow">THE TONGNINGHAO FILM</p><h2 id="film-title">让味道，有故事可看。</h2></div><p class="film-intro">品牌纪录片，设计中。<br>关于浙江味道的下一种表达。</p></div>
+  <figure class="film-player">
+    <video id="brand-film-video" width="1920" height="1080" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/brand-film-poster-v1.webp" aria-label="童寧號品牌纪录片设计中，八秒无声循环预告占位" aria-describedby="film-caption"><source src="assets/video/brand-film-placeholder-v1.mp4" type="video/mp4"><p>品牌纪录片正在设计中。<a href="assets/video/brand-film-placeholder-v1.mp4">打开占位短片</a></p></video>
+    <figcaption id="film-caption" class="film-caption"><div><span class="film-badge">COMING SOON</span><span>品牌纪录片 · 设计中</span></div><button class="film-toggle" type="button" aria-controls="brand-film-video" hidden><span data-film-icon aria-hidden="true">▶</span><span data-film-label>播放预告</span></button></figcaption>
+  </figure><p class="film-status" role="status" aria-live="polite"></p>
+</div></section>
 <section class="brand-intro container"><p class="eyebrow">A TASTE OF HOME. A GIFT OF CARE.</p><div><h2>熟悉的浙江味道。<br>全新的品牌表达。</h2><p>从一餐热食、一份冷链风味，到一盒有心意的礼物。童寧號通过数字化品牌体验，连接浙江美食与现代生活。</p></div></section>
 <section id="gifts" class="section section-tinted"><div class="container"><div class="section-top">{heading('THE GIFT COLLECTION','选一份好味道。<br>送给重要的人。','从时令鲜果到节日食礼，寻找适合不同心意的礼赠灵感。')}{link('pages/gift.html','查看礼赠系列')}</div><div class="theme-grid">{home_cards}</div></div></section>
-<section class="section container"><div class="editorial-row"><div class="editorial-image">{img('gift-homecoming','将礼盒递给亲人的团聚场景概念图')}<span class="image-label">礼赠场景构想</span></div><div class="editorial-copy"><p class="eyebrow">FOR EVERY MEANINGFUL MOMENT</p><h2>礼物的分量，<br>在心意里。</h2><p>一份家人间的惦念，一次节日里的问候，一段合作中的感谢。不同的相逢，值得不同的表达。</p><ul class="occasion-list"><li><span>亲友相聚</span><span>把熟悉的味道带回家</span></li><li><span>节日问候</span><span>让岁时心意有形可见</span></li><li><span>商务致意</span><span>以地方风物表达感谢</span></li></ul>{link('contact.html?interest=gift','聊聊你的礼赠想法')}</div></div></section>
+<section class="section container"><div class="editorial-row"><div class="editorial-image editorial-image--wide">{img('gift-homecoming','将礼盒递给亲人的团聚场景概念图')}<span class="image-label">礼赠场景构想</span></div><div class="editorial-copy"><p class="eyebrow">FOR EVERY MEANINGFUL MOMENT</p><h2>礼物的分量，<br>在心意里。</h2><p>一份家人间的惦念，一次节日里的问候，一段合作中的感谢。不同的相逢，值得不同的表达。</p><ul class="occasion-list"><li><span>亲友相聚</span><span>把熟悉的味道带回家</span></li><li><span>节日问候</span><span>让岁时心意有形可见</span></li><li><span>商务致意</span><span>以地方风物表达感谢</span></li></ul>{link('contact.html?interest=gift','聊聊你的礼赠想法')}</div></div></section>
 <section class="section flavors-section"><div class="container"><div class="section-top">{heading('ONE ORIGIN. MANY EXPRESSIONS.','浙江味道，不止于礼。','热食、鲜藏与礼赠，是童寧號对同一份地方味道的三种构想。')}</div><div class="flavor-grid"><a class="flavor-card" href="pages/instant.html">{img('noodles','三鲜面概念图')}<div><p class="eyebrow">DAILY COMFORT</p><h3>日常热食</h3><p>人间烟火，落在一碗一筷间。</p><span>探索堂食与外带 {ARROW}</span></div></a><a class="flavor-card" href="pages/cold-chain.html">{img('fish-balls','温州鱼丸概念图')}<div><p class="eyebrow">LOCAL FLAVOURS</p><h3>冷链风味</h3><p>把地方风味，带向更多餐桌。</p><span>探索冷链产品构想 {ARROW}</span></div></a></div></div></section>
 <section class="section container"><div class="story-strip"><div><p class="eyebrow">THE STORY OF TONGNINGHAO</p><h2>传统味道。<br>用新的方式表达。</h2></div><div><p>一个品牌，三份坚持。<br>以初心回应需求，以专注积累品质，<br>让浙江味道持续传递。</p>{link('about.html','了解品牌故事')}</div></div></section>
 {contact_band()}
@@ -141,7 +153,7 @@ instant = subhero('DAILY COMFORT','熟悉的热食。<br>每天的新期待。',
 instant += f'<section class="section container">{heading("TASTES OF EVERYDAY LIFE","一碗一筷，皆有滋味。","从熟悉的面食与年糕出发，构想简单、温暖的日常餐桌。")}<div class="food-grid">'
 for asset,name,desc in [('noodles','三鲜面','鲜味相逢，一碗热汤里的慰藉。'),('fried-noodles','炒面','把烟火气，留在每一口之间。'),('rice-cake','年糕','熟悉的口感，日常的地方滋味。')]:
     instant += f'<article>{img(asset,name+"概念图","../",sizes="(max-width: 700px) 100vw, 33vw")}<h3>{name}</h3><p>{desc}</p></article>'
-instant += f'</div></section><section class="section section-tinted"><div class="container editorial-row"><div class="editorial-image">{img("takeaway","童寧號餐食外带包装概念图","../")}</div><div class="editorial-copy">{heading("FROM TABLE TO EVERYDAY","让烟火气，<br>走进日常。","堂食感受温度，外带延续心意。我们希望用统一的餐具与包装语言，把地方风味与现代生活连接起来。")}<p class="small-note">当前为餐食与包装构想，暂无实际门店、外卖入口或可下单菜单。</p>{link("../flagship.html","看看空间构想")}</div></div></section>' + contact_band('../','从一餐一味，<br>聊聊更多可能。')
+instant += f'</div></section><section class="section section-tinted"><div class="container editorial-row"><div class="editorial-image editorial-image--wide">{img("takeaway","童寧號餐食外带包装概念图","../")}</div><div class="editorial-copy">{heading("FROM TABLE TO EVERYDAY","让烟火气，<br>走进日常。","堂食感受温度，外带延续心意。我们希望用统一的餐具与包装语言，把地方风味与现代生活连接起来。")}<p class="small-note">当前为餐食与包装构想，暂无实际门店、外卖入口或可下单菜单。</p>{link("../flagship.html","看看空间构想")}</div></div></section>' + contact_band('../','从一餐一味，<br>聊聊更多可能。')
 page('pages/instant.html','日常热食','童寧號堂食与外带概念：从三鲜面、炒面与年糕出发，探索浙江风味的日常表达。当前为品牌设计展示。','instant',instant,hero='noodles')
 
 cold = subhero('LOCAL FLAVOURS, SHARED','浙江鲜味。<br>向更多餐桌出发。','从鱼丸到燕皮馄饨，探索地方风味的产品化表达。<br>把熟悉的浙江味道，想象到更远的餐桌。','fish-balls','温州鱼丸包装与烹饪呈现概念图')
@@ -155,7 +167,32 @@ about = f'<section class="page-intro container">{heading("OUR STORY","让浙江�
 about += f'<section class="section section-tinted"><div class="container editorial-row"><div class="brand-portrait">{img("brand","童寧號黑金品牌标识",sizes="(max-width: 700px) 90vw, 40vw",eager=True)}</div><div class="editorial-copy"><p class="eyebrow">A NAME. THREE COMMITMENTS.</p><h2>一个品牌，<br>三份坚持。</h2><div class="brand-values"><div><strong>童</strong><div><h3>初心</h3><p>从市场需求出发，创造被消费者认可的浙江味道。</p></div></div><div><strong>寧</strong><div><h3>专注</h3><p>一心一意做好每一个产品，用坚持建立品质信任。</p></div></div><div><strong>號</strong><div><h3>传承</h3><p>让浙江味道持续传递，走向更远的未来。</p></div></div></div></div></div></section>'
 about += f'<section class="section container"><div class="founder-row"><div class="founder-portrait">{img("founder","童寧號创始人周斌",sizes="(max-width: 700px) 90vw, 40vw")}</div><div class="founder-copy"><p class="eyebrow">A NOTE FROM THE FOUNDER</p><blockquote>“希望通过数字化方式，<br>连接传统浙江美食<br>与现代生活。”</blockquote><p>从产品出发，以品质为基础，打造具有长期生命力的中国美食品牌。</p><div class="founder-signature"><strong>周斌</strong><span>Boobi · 童寧號创始人</span></div></div></div></section>'
 about += '<section class="section section-tinted"><div class="container">'+heading('FROM AN IDEA TO A BRAND','从数字品牌空间开始。','现在，童寧號是一项品牌概念探索。我们从视觉、产品与体验的表达开始，逐步思考更长远的可能。')+'<ol class="journey-list"><li><span>当前阶段</span><h3>数字品牌空间</h3><p>探索品牌叙事、产品概念与交流方式。</p></li><li><span>未来构想</span><h3>门店与产品体验</h3><p>让地方风味与空间体验形成完整表达。</p></li><li><span>长期愿景</span><h3>更远的餐桌</h3><p>持续探索供应体系与跨地域的风味分享。</p></li></ol></div></section>'+contact_band()
+about = about.replace('<div class="founder-row">', '<div id="founder" class="founder-row">')
+about = about.replace(contact_band(), '')
+about += f'<section class="section container"><div class="editorial-row"><div class="editorial-image editorial-image--wide">{img("supply-home","冷链配送到家的未来场景构想")}</div><div class="editorial-copy">{heading("BEHIND EVERY DELIVERY","好味道的背后，<br>每一步都算数。","从食材处理、包装出库，到门店与家庭餐桌。一起看看童寧號对完整供应链的构想。")}{link("supply-chain.html","探索供应链构想")}</div></div></section>'
+about += f'<section class="section section-tinted"><div class="container story-strip"><div><p class="eyebrow">THE TONGNINGHAO FILM</p><h2>让味道，<br>有故事可看。</h2></div><div><p>品牌纪录片正在设计中。<br>下一次，用影像讲述浙江味道。</p>{link("index.html#brand-film","前往纪录片专区")}</div></div></section>' + contact_band()
 page('about.html','品牌故事','童寧號的初心、专注与传承。了解创始人周斌 Boobi 的品牌主张，以及连接浙江传统美食与现代生活的长期愿景。','about',about,hero='brand')
+
+supply = '<section class="page-intro container">'+heading('BEHIND EVERY DELIVERY','好味道的背后，<br>每一步都算数。','从一份食材，到一次送达。我们希望把制作、包装与配送，连接成完整的品牌体验。',level=1)+'<p class="supply-note">以下为供应链与配送的概念场景，尚未运营。图中顺丰等物流标识用于场景示意，不代表已建立合作。</p></section>'
+supply += '<nav class="collection-nav container" aria-label="供应链构想"><a href="#making">01 制作</a><a href="#packing">02 仓配</a><a href="#delivery">03 送达</a></nav>'
+supply_chapters = [
+ ('making','01 / THE MAKING','从食材，到风味。','把地方风味做成产品，需要从最初的处理与制作认真思考。',[
+   ('supply-prep','食材处理','探索原料选择与处理流程，让产品的每一步都有清楚的起点。'),
+   ('supply-production','产品制作','连接风味与制作方式，构想稳定、可重复的产品体验。')]),
+ ('packing','02 / READY TO TRAVEL','为下一程，做好准备。','包装与仓配，也是味道体验的一部分。',[
+   ('supply-warehouse','低温仓配','围绕未来产品的实际需要，规划储存、出库与运输衔接。'),
+   ('supply-packing','包装出库','把产品保护、包装识别与开箱体验，放在同一份设计里思考。')]),
+ ('delivery','03 / THE LAST MILE','让相逢，发生在餐桌。','去往门店，或送到家门口，都是风味与生活相遇的方式。',[
+   ('supply-store','门店供给','构想门店与供应端的连接，让日常餐桌拥有连贯的品牌体验。'),
+   ('supply-home','到家送达','探索电商与到家配送，让更多人有机会分享浙江的地方味道。')]),
+]
+for anchor,kicker,title,desc,items in supply_chapters:
+    supply += f'<section id="{anchor}" class="section collection-section"><div class="container">{heading(kicker,title,desc)}<div class="supply-grid">'
+    for asset,title,copy in items:
+        supply += f'<figure class="supply-card"><div class="supply-image">{img(asset,title+"概念场景图",eager=asset=="supply-prep",sizes="(max-width: 700px) 100vw, 50vw")}<span class="image-label">未来场景构想</span></div><figcaption><h3>{title}</h3><p>{copy}</p></figcaption></figure>'
+    supply += '</div></div></section>'
+supply += f'<section class="section container"><div class="story-strip"><div><p class="eyebrow">BACK TO THE TASTE</p><h2>所有准备，<br>为了这一口。</h2></div><div><p>从地方风味的产品构想出发，<br>逐步思考通往更多餐桌的可能。</p>{link("pages/cold-chain.html","回到冷链风味")}</div></div></section>'+contact_band(text='一起想象，<br>味道的下一程。')
+page('supply-chain.html','供应链构想','从食材处理、产品制作、冷链仓配与包装出库，到门店与家庭配送。了解童寧號未来供应链的概念设计，当前尚未运营。','supply-chain',supply,hero='supply-home')
 
 space = subhero('A PLACE TO FEEL THE BRAND','好味道，<br>也有好空间。','温暖的木色，克制的金色，与熟悉的烟火气。<br>这是童寧號对未来品牌空间的想象。','space','童寧號木色与暖灯的室内空间概念图',p='')
 space += '<section class="section container">'+heading('THE SPATIAL LANGUAGE','让风味，也有空间的温度。','以下图像为未来门店的设计构想，尚无实际开业门店或到店地址。')
@@ -168,7 +205,7 @@ contact = '<section class="page-intro container">'+heading('LET’S START WITH A
 contact += '''<section class="section contact-section container"><div class="contact-layout"><div class="contact-methods"><article class="contact-method"><p class="eyebrow">01 / EMAIL</p><h2>写信给我们</h2><a class="contact-address" href="mailto:tongninghao@gmail.com">tongninghao@gmail.com <span aria-hidden="true">↗</span></a><p>适合分享完整想法、参考资料或合作提议。</p><a id="email-brief" class="text-link" href="mailto:tongninghao@gmail.com?subject=%E7%AB%A5%E5%AF%A7%E8%99%9F%20%7C%20%E7%A4%BC%E8%B5%A0%E6%83%B3%E6%B3%95">打开邮件，聊聊想法 <span aria-hidden="true">↗</span></a></article><article class="contact-method"><p class="eyebrow">02 / WECHAT</p><h2>添加微信交流</h2><div class="wechat-row"><img src="assets/media/wechat-qr.png" width="180" height="180" alt="微信 Boobe_bb 的联系二维码" loading="lazy"><div><p class="wechat-id">Boobe_bb</p><button class="button button-outline" type="button" data-copy="Boobe_bb" hidden>复制微信号</button><p class="small-note">可用微信扫描二维码，<br>或搜索上方微信号。</p></div></div><p class="copy-status" role="status" aria-live="polite"></p></article></div><aside class="brief-card"><p class="eyebrow">A THOUGHTFUL START</p><h2>聊之前，可以想想这些。</h2><p id="interest-note" class="interest-note" hidden></p><ol><li><h3>为谁准备？</h3><p>亲友、同事、客户，或是一次特别的相聚。</p></li><li><h3>想表达什么？</h3><p>节日祝福、感谢、纪念，或地方风味的分享。</p></li><li><h3>有什么设想？</h3><p>喜欢的系列、数量设想、预算方向与时间安排。</p></li></ol><p class="small-note">当前处于品牌概念阶段，交流用于探讨想法与合作可能，不构成报价、接单或交付承诺。</p></aside></div></section>'''
 page('contact.html','联系交流','通过邮箱 tongninghao@gmail.com 或微信 Boobe_bb，与童寧號交流礼赠灵感、品牌设计及合作想法。当前处于品牌概念阶段。','contact',contact)
 
-pages = ['index.html','pages/gift.html','pages/instant.html','pages/cold-chain.html','about.html','flagship.html','contact.html']
+pages = ['index.html','pages/gift.html','pages/instant.html','pages/cold-chain.html','about.html','supply-chain.html','flagship.html','contact.html']
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'  <url><loc>https://tongninghao.com/{"" if f == "index.html" else f}</loc></url>' for f in pages) + '\n</urlset>\n'
 (ROOT / 'sitemap.xml').write_text(sitemap, encoding='utf-8', newline='\n')
 (ROOT / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://tongninghao.com/sitemap.xml\n', encoding='utf-8', newline='\n')

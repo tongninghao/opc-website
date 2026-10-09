@@ -1,0 +1,22 @@
+{
+  "description": "Original typographic motion card: 童寧號 / 品牌纪录片 / 设计中",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "seconds": 8,
+  "codec": "H.264 Main level 4.0",
+  "pixelFormat": "yuv420p",
+  "audio": false,
+  "faststart": true,
+  "fullDecodePassed": true,
+  "files": {
+    "brand-film-placeholder-v1.mp4": {
+      "bytes": 62964,
+      "sha256": "471e9eabc863646b15856c3daaa1b5e99d9904dc3e142598d3a08ccc97a5424f"
+    },
+    "brand-film-poster-v1.webp": {
+      "bytes": 28390,
+      "sha256": "946f04154a97ae29ce5477fc3bb07f902d7a363b6238d8d7137ac88ef3394fe1"
+    }
+  }
+}
