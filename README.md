@@ -1,6 +1,6 @@
 # 童寧號品牌官网
 
-当前版本：20261009-film-01。重点为浙江风味礼赠；新增品牌故事子导航、供应链构想、首页品牌纪录片区域。纯静态 HTML/CSS/JS，无服务端、无支付或订单功能。
+当前版本：v5.0（构建20261009-film-01）。重点为浙江风味礼赠；新增品牌故事子导航、供应链构想、首页品牌纪录片区域。纯静态 HTML/CSS/JS，无服务端、无支付或订单功能。
 
 ## 修改入口
 - `scripts/build_site.py`：八个页面的共享导航、页脚、元信息与全部正文。修改后运行生成器；不要只改生成后的 HTML。
@@ -28,6 +28,8 @@ python scripts/preview.py
 线上使用腾讯云 Nginx，现有站点根目录 `/var/www/html`。新版仍兼容静态 ZIP 部署。发布前先完成备份、可验证回滚及服务器验收；不要使用旧聊天中的清空线上目录命令。
 
 运行 `python scripts/package_site.py` 可生成仅含网站运行文件的 ZIP，结果保存到 `dist/`，不会上传或发布。生成前会先执行静态检查，ZIP 不包含旧资源包、原始 PNG、资料清单、研究记录或 Git。
+
+正式版本号位于 `version.json`，发布说明见 `CHANGELOG.md`。运行 `python scripts/package_site.py --release` 生成 `dist/tongninghao-v5.0.zip` 与逐文件SHA-256清单；生成包不等于已经上线。GitHub标签 `v5.0` 与服务器实际版本应分别核验。
 
 本轮详情、截图和验证见 OPC 根目录 `PROJECT_STUDY/WEBSITE_UPGRADE_2026-10-07/`。当前是否已发布必须以 PROJECT_LOG.md 的实际回执为准，不能从代码完成推断上线完成。
 
