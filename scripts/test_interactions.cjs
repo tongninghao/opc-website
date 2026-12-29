@@ -65,7 +65,7 @@ function filmEnvironment(reducedValue=false, withObserver=true) {
   const reduced=new Element(), source=new Element();
   const label=new Element(), icon=new Element();
   reduced.matches=reducedValue; video.paused=true; video.reject=false; video.calls=0;
-  video.children.source=[source];
+  video.children.source=[source]; video.load=()=>{video.reloaded=true;};
   video.play=async()=>{video.calls++;if(video.reject){const e=new Error('policy');e.name='NotAllowedError';throw e;} video.paused=false;await video.fire('play');};
   video.pause=()=>{video.paused=true;video.fire('pause');};
   button.children={'[data-film-label]':label,'[data-film-icon]':icon};
@@ -84,8 +84,12 @@ async function film() {
   await f.intersect(.05);
   check('a sliver of the film does not start playback',()=>assert.equal(f.video.paused,true));
   await f.intersect(1);
-  check('visible film autoplays and exposes pause control',()=>{assert.equal(f.video.paused,false);assert.equal(f.label.textContent,'暂停预告');});
+  check('visible film autoplays and exposes pause control',()=>{assert.equal(f.video.paused,false);assert.equal(f.video.controls,true);assert.equal(f.label.textContent,'开启声音');});
   await f.button.fire('click'); await flush();
+  check('one click enables sound',()=>assert.equal(f.video.muted,false));
+  await f.button.fire('click');
+  check('mute keeps playback running',()=>{assert.equal(f.video.muted,true);assert.equal(f.video.paused,false);});
+  f.video.pause();
   await f.intersect(0); await f.intersect(1);
   check('manual pause survives leaving and re-entering viewport',()=>assert.equal(f.video.paused,true));
   await f.button.fire('click'); await flush();
@@ -107,14 +111,20 @@ async function film() {
   blocked.video.reject=false; await blocked.button.fire('click'); await flush();
   check('manual play recovers after policy rejection',()=>{assert.equal(blocked.video.paused,false);assert.equal(blocked.status.textContent,'');});
   await blocked.source.fire('error'); await blocked.video.fire('pause');
-  check('source failure retains clear fallback state',()=>{assert.equal(blocked.button.disabled,true);assert.equal(blocked.label.textContent,'短片暂不可播放');assert.match(blocked.status.textContent,/设计中/);});
+  check('source failure retains clear fallback state',()=>{assert.equal(blocked.label.textContent,'重新加载');assert.match(blocked.status.textContent,/重试/);});
+  await blocked.button.fire('click');
+  check('retry reloads video',()=>{assert.equal(blocked.video.reloaded,true);assert.equal(blocked.video.paused,false);});
+  blocked.video.ended=true; await blocked.video.fire('ended'); blocked.video.pause();
+  await blocked.intersect(0); await blocked.intersect(1);
+  check('finished film does not loop',()=>assert.equal(blocked.video.paused,true));
   const fallback=filmEnvironment(false,false); await flush();
   check('older browsers without IntersectionObserver still attempt playback',()=>assert.equal(fallback.video.paused,false));
 }
 
 (async()=>{
   await navigation(); await film();
-  const result={date:'2026-10-09',passed:passed.length,checks:passed,errors:[],scope:'Node event/DOM harness only; real browser layout, media policy and device behavior remain pending'};
-  fs.writeFileSync(path.resolve(root,'../PROJECT_STUDY/WEBSITE_UPGRADE_2026-10-07/INTERACTION_TESTS_2026-10-09.json'),JSON.stringify(result,null,2)+'\n');
+  const result={date:new Date().toISOString(),passed:passed.length,checks:passed,errors:[],scope:'Node event/DOM harness only; real browser layout, media policy and device behavior remain pending'};
+  fs.mkdirSync(path.join(root,'dist'),{recursive:true});
+  fs.writeFileSync(path.join(root,'dist/interaction-tests.json'),JSON.stringify(result,null,2)+'\n');
   console.log(`PASS: ${passed.length} navigation and video behavior checks (DOM harness, not browser verification).`);
 })().catch(error=>{console.error(error);process.exitCode=1;});

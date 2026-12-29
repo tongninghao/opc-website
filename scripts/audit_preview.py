@@ -55,8 +55,9 @@ def main():
             _, asset_status, asset_cache = read(target)
             assert asset_status == 200 and asset_cache == 'no-store'
         checks.append({'url':url,'status':status,'build':page.build,'cacheControl':cache,'matchesDisk':True})
-    result = {'date':'2026-10-09','build':build,'checks':checks,'errors':[], 'scope':'HTTP navigation graph, response bytes and cache headers; not browser rendering or click simulation'}
-    output = ROOT.parent/'PROJECT_STUDY/WEBSITE_UPGRADE_2026-10-07/HTTP_AUDIT_2026-10-09.json'
+    result = {'date':'2026-12-25','build':build,'checks':checks,'errors':[], 'scope':'HTTP navigation graph, response bytes and cache headers; not browser rendering or click simulation'}
+    output = ROOT/'dist/http-audit.json'
+    output.parent.mkdir(exist_ok=True)
     output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(f'PASS: {len(checks)} linked page/query combinations serve current local HTML with no-store; styles/scripts versioned.')
 

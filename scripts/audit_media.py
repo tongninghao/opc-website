@@ -12,7 +12,7 @@ from PIL import Image
 from importlib.util import spec_from_file_location, module_from_spec
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT.parent/'PROJECT_STUDY/WEBSITE_UPGRADE_2026-10-07/MEDIA_AUDIT_2026-10-09.json'
+REPORT = ROOT/'dist/media-audit.json'
 
 
 def main():
@@ -32,7 +32,7 @@ def main():
         family = manifest[name]
         assert family['source'].endswith('.png') and family['quality'] == 92
         assert [v['width'] for v in family['variants']] == [640, 1280, 1672]
-    source = ROOT/'assets/video/brand-film-placeholder-v1.mp4'
+    source = ROOT/'assets/video/brand-film-v2.mp4'
     binary = source.read_bytes()
     atoms, offset = [], 0
     while offset < len(binary):
@@ -48,10 +48,13 @@ def main():
     decoded = subprocess.run([ffmpeg,'-hide_banner','-i',str(source),'-f','null','-'],
                              capture_output=True, text=True, encoding='utf-8', check=True)
     diagnostic = decoded.stderr
-    assert '1920x1080' in diagnostic and 'yuv420p' in diagnostic and 'h264 (Main)' in diagnostic
-    assert 'Audio:' not in diagnostic
-    assert re.search(r'frame=\s*192\b', diagnostic), 'Did not decode 192 frames'
-    assert '00:00:08.00' in diagnostic
+    assert '1280x720' in diagnostic and 'yuv420p' in diagnostic and 'h264 (High)' in diagnostic
+    assert 'Audio: aac (LC)' in diagnostic and '48000 Hz, stereo' in diagnostic
+    files = json.loads((source.parent/'manifest.json').read_text(encoding='utf-8'))['files']
+    for name, item in files.items():
+        assert hashlib.sha256((source.parent/name).read_bytes()).hexdigest() == item['sha256']
+    assert re.search(r'frame=\s*3024\b', diagnostic), 'Did not decode 3024 frames'
+    assert '00:02:06.00' in diagnostic
     url = 'http://127.0.0.1:18765/assets/video/'+source.name
     with urlopen(Request(url, method='HEAD'), timeout=10) as response:
         assert response.status == 200
@@ -75,12 +78,13 @@ def main():
             checks.append({'range':header, 'status':416})
     with urlopen(url, timeout=10) as response:
         assert response.read() == binary and response.headers['Cache-Control'] == 'no-store'
-    output = {'date':'2026-10-09','imageFamilies':len(manifest),'verifiedWebPs':variants,
+    output = {'date':'2026-12-25','imageFamilies':len(manifest),'verifiedWebPs':variants,
               'sourceHashesMatch':True,'highDetailFixes':['gift-homecoming','takeaway'],
-              'mp4':{'bytes':len(binary),'atoms':atoms,'framesDecoded':192,'seconds':8,
-                     'dimensions':[1920,1080],'codec':'H.264 Main','pixelFormat':'yuv420p','audio':False},
+              'mp4':{'bytes':len(binary),'atoms':atoms,'framesDecoded':3024,'seconds':126,
+                     'dimensions':[1280,720],'codec':'H.264 High','pixelFormat':'yuv420p','audio':'AAC-LC stereo'},
               'httpRangeChecks':checks,'errors':[],
               'scope':'File decoding and HTTP checks; not browser or physical device playback verification'}
+    REPORT.parent.mkdir(exist_ok=True)
     REPORT.write_text(json.dumps(output,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(output,ensure_ascii=False,indent=2))
 

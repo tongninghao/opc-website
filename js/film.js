@@ -1,4 +1,4 @@
-/* Silent looping placeholder; a real documentary can use the same player. */
+/* Native playback controls plus an explicit way to turn sound on. */
 (() => {
   'use strict';
   const video = document.querySelector('#brand-film-video');
@@ -9,67 +9,82 @@
   const icon = button.querySelector('[data-film-icon]');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible = !('IntersectionObserver' in window);
-  let userChoice = null;
+  let resume = !reduced.matches && !window.navigator?.connection?.saveData;
   let failed = false;
-  let request = 0;
-  const wantsPlayback = () => !failed && visible && !document.hidden && (userChoice ?? !reduced.matches);
 
   function showState() {
-    if (failed) {
-      label.textContent = '短片暂不可播放';
-      icon.textContent = '▶';
-      return;
-    }
-    label.textContent = video.paused ? '播放预告' : '暂停预告';
-    icon.textContent = video.paused ? '▶' : 'Ⅱ';
+    const silent = video.muted || video.volume === 0;
+    label.textContent = failed ? '重新加载' : video.paused ? '有声播放' : silent ? '开启声音' : '静音';
+    icon.textContent = failed ? '↻' : video.paused ? '▶' : silent ? '♪' : '−';
   }
-  async function syncPlayback() {
-    const current = ++request;
-    if (!wantsPlayback()) {
-      video.pause();
-      showState();
-      return;
-    }
+
+  async function play() {
     try {
       await video.play();
-      if (!wantsPlayback()) video.pause();
-      if (current === request) status.textContent = '';
+      if (!visible || document.hidden) video.pause();
     } catch (error) {
-      if (current === request && wantsPlayback() && error.name !== 'AbortError') {
-        status.textContent = '轻点“播放预告”，观看设计中的品牌短片。';
+      if (!failed && error.name !== 'AbortError') {
+        resume = false;
+        status.textContent = '轻点播放按钮，观看完整影片。';
       }
+      showState();
     }
-    showState();
+  }
+  function syncPlayback() {
+    if (failed) return;
+    if (!visible || document.hidden) {
+      video.pause();
+    } else if (resume && video.paused && !video.ended) {
+      return play();
+    }
   }
 
   video.muted = true;
-  video.controls = false;
+  video.controls = true;
   button.hidden = false;
-  video.addEventListener('play', showState);
-  video.addEventListener('pause', showState);
+  video.addEventListener('play', () => {
+    resume = true;
+    status.textContent = '';
+    showState();
+  });
+  video.addEventListener('pause', () => {
+    if (visible && !document.hidden && video.paused) resume = false;
+    showState();
+  });
+  video.addEventListener('ended', () => { resume = false; showState(); });
+  video.addEventListener('volumechange', showState);
   const showError = () => {
     failed = true;
     video.pause();
-    button.disabled = true;
-    label.textContent = '短片暂不可播放';
-    icon.textContent = '▶';
-    status.textContent = '品牌纪录片正在设计中，稍后再来看看。';
+    status.textContent = '影片加载失败，请检查网络后重试。';
+    showState();
   };
   video.addEventListener('error', showError);
   video.querySelectorAll('source').forEach(source => source.addEventListener('error', showError));
   button.addEventListener('click', () => {
-    userChoice = video.paused;
-    // The button is just below the picture and may be visible before 15% of it.
-    if (userChoice) visible = true;
-    syncPlayback();
+    if (failed) {
+      failed = false;
+      video.load();
+    }
+    const start = video.paused;
+    video.muted = !start && !video.muted && video.volume !== 0;
+    if (!video.muted && video.volume === 0) video.volume = 1;
+    showState();
+    if (start) {
+      visible = true;
+      return play();
+    }
   });
   reduced.addEventListener('change', () => {
-    userChoice = null;
-    syncPlayback();
+    if (reduced.matches) {
+      resume = false;
+      video.pause();
+    }
   });
   document.addEventListener('visibilitychange', syncPlayback);
-  window.addEventListener('pagehide', () => { ++request; video.pause(); });
+  window.addEventListener('pagehide', () => video.pause());
   window.addEventListener('pageshow', syncPlayback);
+  showState();
   syncPlayback();
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {

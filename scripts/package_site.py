@@ -19,6 +19,7 @@ if __name__ == '__main__':
         raise SystemExit('Static audit failed; no package created.')
     relative = PAGES + ['css/site.css','js/site.js','js/film.js','robots.txt','sitemap.xml','version.json']
     relative += ['assets/video/brand-film-placeholder-v1.mp4','assets/video/brand-film-poster-v1.webp']
+    relative += ['assets/video/brand-film-v2.mp4','assets/video/brand-film-poster-v2.jpg']
     media = json.loads((ROOT/'assets/media/manifest.json').read_text(encoding='utf-8'))
     relative += [v['file'] for family in media.values() for v in family['variants']]
     relative += ['assets/media/brand-mark.webp','assets/media/favicon.png','assets/media/wechat-qr.png']

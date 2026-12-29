@@ -8,7 +8,7 @@ from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 ROOT = Path(__file__).resolve().parents[1]
 MEDIA = json.loads((ROOT / 'assets/media/manifest.json').read_text(encoding='utf-8'))
 ARROW = '<span aria-hidden="true">↗</span>'
-BUILD_ID = '20261009-film-01'
+BUILD_ID = '20261225-film-v2'
 
 def versioned_url(url):
     """Keep navigation local and prevent cached V4 HTML from mixing into V5."""
@@ -46,7 +46,7 @@ def page(file, title, description, active, body, *, hero='gift-hero'):
     nav_html = nav('index.html','首页','home') + nav('pages/gift.html','礼赠系列','gift')
     nav_html += f'<details class="nav-group nav-products{product_current}" name="site-sections"><summary>风味系列 <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown">{nav("pages/instant.html","日常热食","instant")}{nav("pages/cold-chain.html","冷链风味","cold-chain")}</div></details>'
     story_current = ' nav-current' if active in ('about', 'supply-chain') else ''
-    nav_html += f'<details class="nav-group nav-story{story_current}" name="site-sections"><summary>品牌故事 <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown">{nav("about.html","品牌理念","about")}{nav("about.html#founder","创始人","founder")}{nav("supply-chain.html","供应链构想","supply-chain")}{nav("index.html#brand-film","品牌纪录片","film")}</div></details>'
+    nav_html += f'<details class="nav-group nav-story{story_current}" name="site-sections"><summary>品牌故事 <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown">{nav("about.html","品牌理念","about")}{nav("about.html#founder","创始人","founder")}{nav("supply-chain.html","供应链构想","supply-chain")}{nav("index.html#brand-film","品牌宣传片","film")}</div></details>'
     nav_html += nav('flagship.html','空间构想','flagship') + nav('contact.html','联系交流','contact','nav-contact')
     film_script = '<script src="js/film.js" defer></script>' if active == 'home' else ''
     html = f'''<!doctype html>
@@ -106,13 +106,13 @@ home = f'''
 <section class="home-hero">
   <div class="hero-art">{img('gift-hero','黑金粽子礼盒、朱红月饼礼盒与枇杷的概念陈列',eager=True,sizes='100vw')}</div>
   <div class="container hero-content"><p class="eyebrow">TONGNINGHAO · 浙江风味礼赠</p><h1>浙江味道。<br>有礼，有新意。</h1><p class="hero-description">从浙江风味，到礼赠新体验。<br>让每次分享，都多一点心意。</p><div class="hero-actions">{link('pages/gift.html','探索礼赠系列','button button-gold')}{link('about.html','读懂童寧號','hero-story')}</div></div>
-  <div class="hero-bottom container"><span>浙江好味道 · 礼赠新体验</span><a href="#brand-film">品牌纪录片 <span aria-hidden="true">↓</span></a><span>礼赠概念系列 / 01</span></div>
+  <div class="hero-bottom container"><span>浙江好味道 · 礼赠新体验</span><a href="#brand-film">品牌宣传片 <span aria-hidden="true">↓</span></a><span>礼赠概念系列 / 01</span></div>
 </section>
 <section id="brand-film" class="section film-section" aria-labelledby="film-title"><div class="container">
-  <div class="section-top"><div><p class="eyebrow">THE TONGNINGHAO FILM</p><h2 id="film-title">让味道，有故事可看。</h2></div><p class="film-intro">品牌纪录片，设计中。<br>关于浙江味道的下一种表达。</p></div>
+  <div class="section-top"><div><p class="eyebrow">THE TONGNINGHAO FILM</p><h2 id="film-title">这一口，有人惦记</h2></div><p class="film-intro">从归途上的一盒礼，<br>到深夜里的一碗面。</p></div>
   <figure class="film-player">
-    <video id="brand-film-video" width="1920" height="1080" autoplay muted loop playsinline controls preload="metadata" poster="assets/video/brand-film-poster-v1.webp" aria-label="童寧號品牌纪录片设计中，八秒无声循环预告占位" aria-describedby="film-caption"><source src="assets/video/brand-film-placeholder-v1.mp4" type="video/mp4"><p>品牌纪录片正在设计中。<a href="assets/video/brand-film-placeholder-v1.mp4">打开占位短片</a></p></video>
-    <figcaption id="film-caption" class="film-caption"><div><span class="film-badge">COMING SOON</span><span>品牌纪录片 · 设计中</span></div><button class="film-toggle" type="button" aria-controls="brand-film-video" hidden><span data-film-icon aria-hidden="true">▶</span><span data-film-label>播放预告</span></button></figcaption>
+    <video id="brand-film-video" width="1280" height="720" muted playsinline controls preload="metadata" poster="assets/video/brand-film-poster-v2.jpg" aria-label="童寧號品牌概念片《这一口，有人惦记》" aria-describedby="film-caption"><source src="assets/video/brand-film-v2.mp4" type="video/mp4"><a href="assets/video/brand-film-v2.mp4">观看《这一口，有人惦记》</a></video>
+    <figcaption id="film-caption" class="film-caption"><div><span class="film-badge">02:06</span><span>童寧號 · 品牌概念片</span></div><button class="film-toggle" type="button" aria-controls="brand-film-video" hidden><span data-film-icon aria-hidden="true">▶</span><span data-film-label>有声播放</span></button></figcaption>
   </figure><p class="film-status" role="status" aria-live="polite"></p>
 </div></section>
 <section class="brand-intro container"><p class="eyebrow">A TASTE OF HOME. A GIFT OF CARE.</p><div><h2>熟悉的浙江味道。<br>全新的品牌表达。</h2><p>从一餐热食、一份冷链风味，到一盒有心意的礼物。童寧號通过数字化品牌体验，连接浙江美食与现代生活。</p></div></section>
@@ -170,7 +170,7 @@ about += '<section class="section section-tinted"><div class="container">'+headi
 about = about.replace('<div class="founder-row">', '<div id="founder" class="founder-row">')
 about = about.replace(contact_band(), '')
 about += f'<section class="section container"><div class="editorial-row"><div class="editorial-image editorial-image--wide">{img("supply-home","冷链配送到家的未来场景构想")}</div><div class="editorial-copy">{heading("BEHIND EVERY DELIVERY","好味道的背后，<br>每一步都算数。","从食材处理、包装出库，到门店与家庭餐桌。一起看看童寧號对完整供应链的构想。")}{link("supply-chain.html","探索供应链构想")}</div></div></section>'
-about += f'<section class="section section-tinted"><div class="container story-strip"><div><p class="eyebrow">THE TONGNINGHAO FILM</p><h2>让味道，<br>有故事可看。</h2></div><div><p>品牌纪录片正在设计中。<br>下一次，用影像讲述浙江味道。</p>{link("index.html#brand-film","前往纪录片专区")}</div></div></section>' + contact_band()
+about += f'<section class="section section-tinted"><div class="container story-strip"><div><p class="eyebrow">THE TONGNINGHAO FILM</p><h2>这一口，<br>有人惦记</h2></div><div><p>一份家乡味，牵起三个故事。</p>{link("index.html#brand-film","观看品牌宣传片")}</div></div></section>' + contact_band()
 page('about.html','品牌故事','童寧號的初心、专注与传承。了解创始人周斌 Boobi 的品牌主张，以及连接浙江传统美食与现代生活的长期愿景。','about',about,hero='brand')
 
 supply = '<section class="page-intro container">'+heading('BEHIND EVERY DELIVERY','好味道的背后，<br>每一步都算数。','从一份食材，到一次送达。我们希望把制作、包装与配送，连接成完整的品牌体验。',level=1)+'<p class="supply-note">以下为供应链与配送的概念场景，尚未运营。图中顺丰等物流标识用于场景示意，不代表已建立合作。</p></section>'
